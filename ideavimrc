@@ -1,0 +1,101 @@
+" .ideavimrc is a configuration file for IdeaVim plugin. It uses
+"   the same commands as the original .vimrc configuration.
+" You can find a list of commands here: https://jb.gg/h38q75
+" Find more examples here: https://jb.gg/share-ideavimrc
+
+
+"" -- Suggested options --
+" Show a few lines of context around the cursor. Note that this makes the
+" text scroll if you mouse-click near the start or end of the window.
+set scrolloff=5
+
+" Do incremental searching.
+set incsearch
+
+" Use surround functionality
+set surround
+
+" set autoindent
+
+" Don't use Ex mode, use Q for formatting.
+map Q gq
+
+" --- Enable IdeaVim plugins https://jb.gg/ideavim-plugins
+
+" Highlight copied text
+" Plug 'machakann/vim-highlightedyank'
+" Commentary plugin
+" Plug 'tpope/vim-commentary'
+set ideajoin          " Smart line joining
+set surround          " Enable vim-surround emulation
+set commentary        " Enable vim-commentary emulation
+set NERDTree          " Enable NERDTree emulation
+set highlightedyank   " Briefly highlight yanked text
+set argtextobj        " Allows you to use arguments (defined by a) as text objects
+set sneak             " Allows you to use sneak (like f, but with two characters)
+set textobj-indent    " Allows you to use indents as text objects (defined by i)
+set clipboard+=unnamed "Enables system clipboard integration
+
+let mapleader = " "
+
+" Enable smartcase for searching
+set ignorecase smartcase
+
+" IDE-specific actions mapped to Vim-style keys
+nmap <leader>ff <Action>(GotoFile)
+nmap <leader>fg <Action>(FindInPath)
+nmap <leader>rn <Action>(RenameElement)
+nmap <leader>ca <Action>(ShowIntentionActions)
+nmap <leader>co <Action>(CloseAllEditorsButActive)
+nmap <leader>of <Action>(OpenFile)
+nmap <leader>cl <Action>(CloseAllToTheLeft)
+nmap <leader>cr <Action>(CloseAllToTheRight)
+nmap gd <Action>(GotoDeclaration)
+nmap gr <Action>(FindUsages)
+nmap gi <Action>(GotoImplementation)
+nmap <leader>te :NERDTreeToggle<CR>
+nmap <leader>fe :NERDTreeFocus<CR>
+imap <C-V> <Action>($Paste)
+
+" Map tab navigation
+nmap <leader>b1 <Action>(GoToTab1)
+nmap <leader>b2 <Action>(GoToTab2)
+nmap <leader>b3 <Action>(GoToTab3)
+nmap <leader>b4 <Action>(GoToTab4)
+nmap <leader>b5 <Action>(GoToTab5)
+nmap <leader>b6 <Action>(GoToTab6)
+nmap <leader>b7 <Action>(GoToTab7)
+nmap <leader>b8 <Action>(GoToTab8)
+nmap <leader>b9 <Action>(GoToTab9)
+nmap <leader>b10 <Action>(GoToTab10)
+
+" Run code
+nmap <leader>rc <Action>(RunClass)
+
+" Unit testing
+nmap <leader>d <Action>(DebugClass)
+nmap <leader>dr <Action>(Rerun)
+nmap <leader>dt <Action>(ToggleLineBreakpoint)
+nmap <leader>dc <Action>(Resume)
+nmap <leader>do <Action>(StepOver)
+nmap <leader>di <Action>(StepInto)
+nmap <leader>du <Action>(StepOut)
+nmap <leader>dq <Action>(Stop)
+nmap <leader>dv <Action>(ViewBreakpoints)
+nmap <leader>sd <Action>(Compare.SameVersion)
+
+" Move tab to the right
+nmap <leader>mr <Action>(MoveTabRight)
+nmap <leader>mo <Action>(MoveEditorToOppositeTabGroup)
+
+" Open ideavimrc
+nnoremap <leader>vc :e ~/.ideavimrc<Cr>
+nnoremap <leader>vs :source ~/.ideavimrc<Cr>
+
+" Quality of life when scrolling
+nnoremap <C-u> <C-u>zz
+nnoremap <C-d> <C-d>zz
+nnoremap <C-o> <C-o>zz
+
+" Go to matching brace
+map gm <Action>(EditorMatchBrace)
