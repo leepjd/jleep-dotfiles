@@ -42,6 +42,7 @@ let mapleader = " "
 set ignorecase smartcase
 
 " IDE-specific actions mapped to Vim-style keys
+nmap <leader>sf <Action>(NewScratchFile)
 nmap <leader>ff <Action>(GotoFile)
 nmap <leader>fg <Action>(FindInPath)
 nmap <leader>rn <Action>(RenameElement)
